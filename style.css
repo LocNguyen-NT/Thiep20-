@@ -1,0 +1,151 @@
+body {
+    /* Nền hoa bên ngoài (Đảm bảo tên tệp chính xác) */
+    background: url('floral_wallpaper.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Arial', sans-serif; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+#card-container {
+    width: 100%;
+    max-width: 400px;
+    height: 90vh;
+    max-height: 800px; 
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s ease-in-out;
+}
+
+/* --- Phong bì (Chế độ đóng) --- */
+#envelope {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background-color: #fce4ec; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+.heart {
+    width: 50px;
+    height: 50px;
+    background-color: #ff527b; 
+    transform: rotate(-45deg);
+    position: relative;
+}
+.heart:before, .heart:after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #ff527b;
+    border-radius: 50%;
+}
+.heart:before { top: -25px; left: 0; }
+.heart:after { left: 25px; top: 0; }
+
+/* --- Nội dung thiệp (Chế độ mở) --- */
+#card-content {
+    padding: 30px 25px;
+    line-height: 1.6;
+    height: 100%;
+    overflow-y: auto; 
+    background-color: #fff7f7; 
+}
+
+.hidden {
+    display: none;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.flower-img {
+    width: 100%;
+    max-width: 250px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+.title {
+    font-family: 'Georgia', serif;
+    color: #ff527b;
+    font-size: 2.2em;
+    margin: 5px 0;
+}
+
+.date {
+    color: #888;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.message h2 {
+    color: #ff527b;
+    border-bottom: 2px dashed #fcd2d2;
+    padding-bottom: 5px;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.photo-box {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.photo-box img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    border: 5px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    transform: rotate(2deg); 
+}
+
+/* --- Kích hoạt hoạt ảnh mở --- */
+#card-container.open #envelope {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+.flowers {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  width: 120px;
+  opacity: 0.8;
+}
+
+.flower-left {
+  top: 20px;
+  left: 20px;
+  transform: rotate(-15deg);
+}
+
+.flower-right {
+  top: 20px;
+  right: 20px;
+  transform: rotate(15deg);
+}
